@@ -114,6 +114,11 @@ nav.links a{color:var(--ink);text-decoration:none}nav.links a:hover{color:var(--
 /* Xray stack */
 .xstack{position:relative;width:100%;height:100%}
 .xstack > svg{position:absolute;inset:0;width:100%;height:100%}
+.xstack > img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xstack > .xr{position:absolute;inset:0;background:#0C1520 center/cover no-repeat}
+.sz{border:2px solid var(--line);border-radius:999px;padding:.4rem .6rem;background:var(--paper);font-weight:600;font-size:.85rem}
+.add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .xstack .x{clip-path:circle(var(--r) at var(--x,50%) var(--y,50%));transition:--r .35s ease}
 .xstack.on{--r:62px}
 .xstack.full{--r:150%}
@@ -131,7 +136,7 @@ nav.links a{color:var(--ink);text-decoration:none}nav.links a:hover{color:var(--
 .card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-family:var(--f-body);font-weight:700;font-size:1.05rem;line-height:1.25}
 .card .meta{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
-.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:10px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px;flex-wrap:wrap}
 .price{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
 .add{background:var(--red);color:#fff;border:0;border-radius:999px;padding:.6rem .95rem;font-weight:700;cursor:pointer;font-size:.85rem}
 .add:hover{background:var(--red-deep)}
@@ -250,7 +255,7 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
 .d-foot{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
 .line .thumb{width:64px;height:64px;border-radius:10px;background:var(--mist)}
-.line .thumb svg{width:100%;height:100%}
+.line .thumb svg,.line .thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .line b{font-size:.92rem;display:block;line-height:1.25}
 .line small{color:var(--muted);font-size:.78rem;display:block}
 .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
@@ -368,7 +373,7 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
       </div>
       <div>
         <p class="eyebrow" style="color:var(--glow)">Producto estrella</p>
-        <h2>Polo EM.E Clásico</h2>
+        <h2 id="starName">Polo EM.E Clásico</h2>
         <p class="lead">Por fuera, el logo rojo de siempre. Bajo el haz, un tórax PA de verdad. Hecho para el turno y para la salida del turno.</p>
         <dl class="specs">
           <div><dt>Algodón</dt><dd>Pima 30/1</dd></div>
@@ -376,15 +381,15 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
           <div><dt>Corte</dt><dd>Unisex</dd></div>
         </dl>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px">
-          <span class="price" style="font-size:2rem">S/ 55</span>
-          <button class="btn btn-red" data-add="polo-clasico">Agregar al Bucky</button>
+          <span class="price" style="font-size:2rem" id="starPrice">S/ 55</span>
+          <button class="btn btn-red" id="starAdd" data-add="polo-clasico">Agregar al Bucky</button>
         </div>
       </div>
     </div>
   </section>
   <section class="section" style="padding-bottom:0">
     <div class="wrap teasers">
-      <a class="teaser hot" href="#promo"><span class="eyebrow" style="color:#fff">Promo</span><b>Kits con hasta 20% menos</b><span>Residente, Servicio y Regalo Tecnólogo →</span></a>
+      <a class="teaser hot" href="#promo"><span class="eyebrow" style="color:#fff">Promo</span><b id="promoTeaser">Kits con hasta 15% menos</b><span>Residente, Servicio y Regalo Tecnólogo →</span></a>
       <a class="teaser dark" href="#drop"><span class="eyebrow">Drop Navidad Radiológica</span><b>Termina en <span class="cd-inline">--</span></b><span>Solo 150 unidades →</span></a>
     </div>
   </section>
@@ -467,18 +472,18 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
     <div class="wrap">
       <div>
         <p class="eyebrow">Edición limitada</p>
-        <h2>Drop <em>Navidad</em> Radiológica</h2>
-        <p style="color:#D9CCC8;margin-top:16px;max-width:44ch">Polo rojo con árbol de Navidad dibujado como un árbol bronquial. Una sola tirada de 150 unidades. Cuando se acaban, no se reimprime.</p>
+        <h2 id="dropTitle">Drop <em>Navidad</em> Radiológica</h2>
+        <p id="dropDesc" style="color:#D9CCC8;margin-top:16px;max-width:44ch">Polo rojo con árbol de Navidad dibujado como un árbol bronquial. Una sola tirada de 150 unidades. Cuando se acaban, no se reimprime.</p>
         <div class="count" id="count" aria-live="polite">
           <div><b id="cd-d">00</b><small>DÍAS</small></div>
           <div><b id="cd-h">00</b><small>HORAS</small></div>
           <div><b id="cd-m">00</b><small>MIN</small></div>
           <div><b id="cd-s">00</b><small>SEG</small></div>
         </div>
-        <div class="stock"><small class="mono">QUEDAN 42 DE 150</small><div class="stock-bar"><i></i></div></div>
+        <div class="stock"><small class="mono" id="dropStockTxt">QUEDAN 42 DE 150</small><div class="stock-bar"><i id="dropBar"></i></div></div>
         <div style="display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap">
-          <span class="price" style="font-size:2rem">S/ 65</span>
-          <button class="btn btn-red" data-add="drop-navidad">Asegurar el mío</button>
+          <span class="price" style="font-size:2rem" id="dropPrice">S/ 65</span>
+          <button class="btn btn-red" id="dropAdd" data-add="drop-navidad">Asegurar el mío</button>
         </div>
       </div>
       <div class="drop-media" id="dropMedia"><div class="xstack" id="dropX"></div></div>
@@ -512,7 +517,7 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
         <p class="eyebrow">Preguntas frecuentes</p>
         <h2 style="margin-bottom:12px">Sin artefactos</h2>
         <details open><summary>¿Cuánto demora mi pedido?</summary><p>Los productos de catálogo salen en 24 a 48 horas en Lima Metropolitana y Callao. Los personalizados toman de 3 a 5 días hábiles porque se imprimen a pedido.</p></details>
-        <details><summary>¿Cuánto cuesta el envío?</summary><p>S/ 10 en Lima y Callao, gratis en compras desde S/ 150. A provincias enviamos por agencia desde S/ 15.</p></details>
+        <details><summary>¿Cuánto cuesta el envío?</summary><p id="faqShip">S/ 10 en Lima y Callao, gratis en compras desde S/ 150. A provincias enviamos por agencia desde S/ 15.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Yape, Plin o tarjeta de crédito o débito. Al confirmar tu pedido recibes las instrucciones.</p></details>
         <details><summary>¿Hacen pedidos para todo un servicio?</summary><p>Sí. Desde 10 unidades hay precio por volumen y podemos poner el nombre del hospital o del servicio. Escríbenos por WhatsApp para cotizar.</p></details>
         <details><summary>¿Puedo cambiar la talla?</summary><p>En productos sin personalizar, sí: tienes 7 días desde que lo recibes. Los personalizados no tienen cambio, por eso te recomendamos revisar la guía de tallas.</p></details>
@@ -546,10 +551,14 @@ footer small{font-family:var(--f-mono);font-size:.75rem;opacity:.9}
 
 <script>
 /* ===== Configuración del negocio (reemplazar con datos reales) ===== */
-const WHATSAPP = "51999999999"; // número del dueño, formato internacional sin "+"
-const YAPE_NUM = "999 999 999";
-const SHIP_LIMA = 10, FREE_FROM = 150, NAME_FEE = 10;
-const DROP_END = new Date("2026-12-20T23:59:00-05:00");
+/* ID de la hoja de Google Sheets (lo que va entre /d/ y /edit en el enlace). Vacío = usa los datos de ejemplo de abajo. */
+const SHEET_ID = "";
+/* Estos valores se reemplazan con la pestaña "Ajustes" de la hoja */
+let WHATSAPP = "51999999999"; // número del dueño, formato internacional sin "+"
+let YAPE_NUM = "999 999 999";
+let SHIP_LIMA = 10, SHIP_PROV = 15, FREE_FROM = 150, NAME_FEE = 10;
+let DROP_END = new Date("2026-12-20T23:59:00-05:00");
+let STAR_ID = "polo-clasico", DROP_ID = "drop-navidad", DROP_TOTAL = 150, DROP_LEFT = 42;
 
 /* ===== Colores y diseños ===== */
 const COLORS = {
@@ -615,6 +624,7 @@ let CPN=0;
 const IMG={polo:"torax",taza:"esofagograma",gorra:"craneo",lanyard:"mano"};
 const IBOX={polo:[22,18,156,166,"xMidYMid"],taza:[46,56,88,114,"xMidYMid"],gorra:[42,54,116,80,"xMidYMin"],lanyard:[0,0,200,200,"xMidYMid"]};
 function svg(p,mode){
+  p={type:"polo",design:"logo",...p};
   const c = COLORS[p.color]||COLORS.blanco;
   const ink = c.light ? "#1A1210" : "#FFFFFF";
   const accent = p.color==="rojo" ? "#1E1A19" : "#E3301F";
@@ -632,7 +642,15 @@ function svg(p,mode){
   const stroke = c.light ? "#C9BFBC" : "rgba(0,0,0,.25)";
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(PNAME[p.type]+" "+c.name)}">${p.type==="lanyard"?extras(p.type,c.hex,stroke):""}<path d="${SHAPES[p.type]}" fill="${c.hex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>${p.type!=="lanyard"?extras(p.type,c.hex,stroke):""}<g transform="translate(${px} ${py}) scale(${sc})">${design(p.design,ink,accent)}${txt}</g></svg>`;
 }
-function stack(el,p){ el.innerHTML = svg(p,"b")+svg(p,"x"); }
+function stack(el,p){
+  if(p.foto){
+    el.innerHTML=`<img class="ph" src="${esc(p.foto)}" alt="${esc(p.name||"")}" loading="lazy" decoding="async"><div class="x xr" style="background-image:url(img/${IMG[p.type]||"torax"}.jpg)"></div>`;
+    const im=el.querySelector("img");im.onerror=()=>{const alt=altPhoto(p.foto);if(alt&&im.src!==alt){im.src=alt;}else{stack(el,{...p,foto:""});}};
+    return;
+  }
+  el.innerHTML = svg(p,"b")+svg(p,"x");
+}
+function thumbHTML(t){return t.foto?`<img src="${esc(t.foto)}" alt="">`:svg(t,"b");}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
 const soles = n => "S/ "+(Math.round(n*100)/100).toFixed(n%1?2:0);
 
@@ -649,18 +667,18 @@ function bindX(area,st){
 }
 
 /* ===== Catálogo ===== */
-const PRODUCTS = [
-  {id:"polo-clasico",type:"polo",color:"rojo",design:"logo",name:"Polo EM.E Clásico",price:55,meta:"Algodón pima · Unisex",badge:"Más vendido",cat:"polos",size:true},
-  {id:"polo-torax",type:"polo",color:"negro",design:"torax",name:"Polo Tórax PA",price:55,meta:"Algodón pima · Unisex",cat:"polos",size:true},
-  {id:"polo-marcador",type:"polo",color:"blanco",design:"marcador",name:"Polo Marcador R",price:55,meta:"Algodón pima · Unisex",cat:"polos",size:true},
-  {id:"polo-onda",type:"polo",color:"azul",design:"onda",name:"Polo Onda EM Quirófano",price:55,meta:"Algodón pima · Unisex",badge:"Nuevo",cat:"polos",size:true},
+let PRODUCTS = [
+  {id:"polo-clasico",type:"polo",color:"rojo",design:"logo",name:"Polo EM.E Clásico",price:55,meta:"Algodón pima · Unisex",badge:"Más vendido",cat:"polos",tallas:["S","M","L","XL","XXL"]},
+  {id:"polo-torax",type:"polo",color:"negro",design:"torax",name:"Polo Tórax PA",price:55,meta:"Algodón pima · Unisex",cat:"polos",tallas:["S","M","L","XL","XXL"]},
+  {id:"polo-marcador",type:"polo",color:"blanco",design:"marcador",name:"Polo Marcador R",price:55,meta:"Algodón pima · Unisex",cat:"polos",tallas:["S","M","L","XL","XXL"]},
+  {id:"polo-onda",type:"polo",color:"azul",design:"onda",name:"Polo Onda EM Quirófano",price:55,meta:"Algodón pima · Unisex",badge:"Nuevo",cat:"polos",tallas:["S","M","L","XL","XXL"]},
   {id:"taza-onda",type:"taza",color:"blanco",design:"onda",name:"Taza 120 kVp",price:30,meta:"Cerámica 11 oz · Apta microondas",cat:"tazas"},
   {id:"taza-logo",type:"taza",color:"negro",design:"logo",name:"Taza EM.E Negra",price:30,meta:"Cerámica 11 oz · Apta microondas",cat:"tazas"},
   {id:"gorra-logo",type:"gorra",color:"negro",design:"logo",name:"Gorra EM.E",price:45,meta:"Drill · Correa regulable",cat:"gorras"},
   {id:"gorra-marcador",type:"gorra",color:"rojo",design:"marcador",name:"Gorra Marcador R",price:45,meta:"Drill · Correa regulable",cat:"gorras"},
   {id:"lanyard-rojo",type:"lanyard",color:"rojo",design:"logo",name:"Lanyard Dosímetro",price:18,meta:"Poliéster 2 cm · Clip metálico",cat:"lanyards"},
   {id:"lanyard-verde",type:"lanyard",color:"verde",design:"onda",name:"Lanyard Onda EM",price:18,meta:"Poliéster 2 cm · Clip metálico",cat:"lanyards"},
-  {id:"drop-navidad",type:"polo",color:"rojo",design:"arbol",name:"Polo Navidad Radiológica",price:65,meta:"Edición limitada · 150 u.",badge:"Drop",cat:"polos",size:true,hidden:true}
+  {id:"drop-navidad",type:"polo",color:"rojo",design:"arbol",name:"Polo Navidad Radiológica",price:65,meta:"Edición limitada · 150 u.",badge:"Drop",cat:"polos",tallas:["S","M","L","XL","XXL"],hidden:true}
 ];
 const byId = id => PRODUCTS.find(p=>p.id===id);
 
@@ -673,7 +691,12 @@ const CATS=[
   {k:"drop",n:"Drop Navidad",d:"QUEDAN 42",p:{type:"polo",color:"rojo",design:"arbol"},go:"drop",dark:true}
 ];
 const rail=document.getElementById("rail");
-rail.innerHTML=CATS.map(c=>`<button class="cat${c.dark?" dark":""}" data-cat="${c.k}" data-go="${c.go||""}">${svg({...c.p},"b")}<b>${c.n}</b><small>${c.d}</small></button>`).join("");
+function renderRail(){
+  CATS[5].d=DROP_LEFT>0?`QUEDAN ${DROP_LEFT}`:"AGOTADO";
+  CATS.slice(0,4).forEach(c=>{const f=PRODUCTS.find(p=>!p.hidden&&p.cat===c.k&&p.foto);c.foto=f?f.foto:"";});
+  rail.innerHTML=CATS.map(c=>`<button class="cat${c.dark?" dark":""}" data-cat="${c.k}" data-go="${c.go||""}">${c.foto?`<img src="${esc(c.foto)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:10px">`:svg({...c.p},"b")}<b>${c.n}</b><small>${c.d}</small></button>`).join("");
+}
+renderRail();
 rail.addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)return;if(b.dataset.go){go(b.dataset.go);return;}setFilter(b.dataset.cat);go("tienda");});
 const step=()=>rail.querySelector(".cat").offsetWidth+16;
 document.getElementById("railPrev").onclick=()=>rail.scrollBy({left:-step(),behavior:"smooth"});
@@ -689,15 +712,30 @@ const XLABEL={polo:"TÓRAX PA OCULTO",taza:"ESOFAGOGRAMA OCULTO",gorra:"CRÁNEO 
 function renderGrid(){
   const g=document.getElementById("grid");
   const list=PRODUCTS.filter(p=>!p.hidden&&(filter==="todo"||p.cat===filter));
-  g.innerHTML=list.map(p=>`<article class="card reveal"><div class="media">${p.badge?`<span class="badge">${p.badge}</span>`:""}<div class="xstack" data-x="${p.id}"></div><span class="xtag">☢ ${XLABEL[p.type]}</span></div><div class="body"><h3>${p.name}</h3><p class="meta">${p.meta}</p><div class="row"><span class="price">${soles(p.price)}</span><button class="add" data-add="${p.id}">Agregar al Bucky</button></div></div></article>`).join("");
+  g.innerHTML=list.length?list.map(p=>{
+    const out=p.stock===0, low=p.stock>0&&p.stock<=5;
+    const badge=out?"Agotado":low?`Últimas ${p.stock}`:p.badge;
+    const sizes=p.tallas&&p.tallas.length?`<select class="sz" id="sz-${p.id}" aria-label="Talla de ${esc(p.name)}">${p.tallas.map(t=>`<option ${t==="M"?"selected":""}>${esc(t)}</option>`).join("")}</select>`:"";
+    return `<article class="card reveal"><div class="media">${badge?`<span class="badge">${esc(badge)}</span>`:""}<div class="xstack" data-x="${p.id}"></div><span class="xtag">☢ ${XLABEL[p.type]}</span></div><div class="body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.meta||"")}</p><div class="row"><span class="price">${soles(p.price)}</span>${sizes}<button class="add" data-add="${p.id}" ${out?"disabled":""}>${out?"Agotado":"Agregar al Bucky"}</button></div></div></article>`;
+  }).join(""):`<p class="empty" style="grid-column:1/-1"><b>Sin productos aquí</b>Pronto llegan nuevos diseños.</p>`;
   g.querySelectorAll("[data-x]").forEach(el=>{stack(el,byId(el.dataset.x));bindX(el.parentElement,el);});
   observe(g.querySelectorAll(".reveal"));
 }
 
 /* ===== Hero, estrella, drop ===== */
-const starX=document.getElementById("starX");stack(starX,byId("polo-clasico"));bindX(document.getElementById("starStage"),starX);
+const starX=document.getElementById("starX");bindX(document.getElementById("starStage"),starX);
+const dropX=document.getElementById("dropX");bindX(document.getElementById("dropMedia"),dropX);
+function renderFeatured(){
+  const st=byId(STAR_ID)||PRODUCTS.find(p=>!p.hidden);
+  if(st){stack(starX,st);document.getElementById("starName").textContent=st.name;document.getElementById("starPrice").textContent=soles(st.price);document.getElementById("starAdd").dataset.add=st.id;}
+  const dp=byId(DROP_ID);
+  if(dp){stack(dropX,dp);document.getElementById("dropPrice").textContent=soles(dp.price);document.getElementById("dropAdd").dataset.add=dp.id;}
+  document.getElementById("dropStockTxt").textContent=`QUEDAN ${DROP_LEFT} DE ${DROP_TOTAL}`;
+  document.getElementById("dropBar").style.width=(DROP_TOTAL?Math.max(0,Math.min(100,DROP_LEFT/DROP_TOTAL*100)):0)+"%";
+  const ag=DROP_LEFT<=0;const b=document.getElementById("dropAdd");b.disabled=ag;b.textContent=ag?"Agotado":"Asegurar el mío";
+  document.getElementById("faqShip").textContent=`${soles(SHIP_LIMA)} en Lima y Callao, gratis en compras desde ${soles(FREE_FROM)}. A provincias enviamos por agencia desde ${soles(SHIP_PROV)}.`;
+}
 if(matchMedia("(hover:none)").matches)document.getElementById("starHint").textContent="TOCA LA PRENDA PARA IRRADIAR";
-const dropX=document.getElementById("dropX");stack(dropX,byId("drop-navidad"));bindX(document.getElementById("dropMedia"),dropX);
 
 document.getElementById("marq").innerHTML=(()=>{const t=["Envíos a todo el Perú","Diseños hechos en sala","Personaliza con tu nombre","Regalo ideal Día del Tecnólogo Médico","Packs para todo el servicio","Yape · Plin · Tarjeta"].map(s=>`<span>${s}</span><i>●</i>`).join("");return t+t;})();
 
@@ -735,16 +773,28 @@ bindX(document.getElementById("preview"),pvStack);
 renderCustom();
 
 /* ===== Packs ===== */
-const PACKS=[
+let PACKS=[
   {id:"kit-residente",name:"Kit Residente",items:["Polo a elección","Taza 120 kVp","Lanyard Dosímetro"],price:89,was:103,thumb:{type:"polo",color:"negro",design:"torax"}},
-  {id:"kit-servicio",name:"Kit Servicio",items:["10 polos con el nombre del servicio","10 lanyards","Diseño del logo del hospital incluido"],price:620,was:730,hot:true,thumb:{type:"polo",color:"azul",design:"onda"},tiers:true},
+  {id:"kit-servicio",name:"Kit Servicio",items:["10 polos con el nombre del servicio","10 lanyards","Diseño del logo del hospital incluido"],price:620,was:730,hot:true,thumb:{type:"polo",color:"azul",design:"onda"},tiers:[["10–24 u.","15% dscto."],["25–49 u.","18% dscto."],["50+ u.","20% dscto."]]},
   {id:"kit-regalo",name:"Regalo Tecnólogo",items:["Gorra EM.E","Taza EM.E Negra","Tarjeta de regalo impresa"],price:69,was:75,thumb:{type:"gorra",color:"negro",design:"logo"}}
 ];
-document.getElementById("packGrid").innerHTML=PACKS.map(p=>`<article class="pack reveal${p.hot?" hot":""}"><p class="eyebrow" style="${p.hot?"color:#fff":""}">${p.hot?"Para todo el equipo":"Ahorra "+soles(p.was-p.price)}</p><h3>${p.name}</h3><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul>${p.tiers?`<div class="qty-tiers"><span>10–24 u.</span><span>15% dscto.</span><span>25–49 u.</span><span>18% dscto.</span><span>50+ u.</span><span>20% dscto.</span></div>`:""}<div class="row"><span class="price">${soles(p.price)}<span class="was">${soles(p.was)}</span></span><button class="add" data-pack="${p.id}">Agregar al Bucky</button></div></article>`).join("");
+function renderPacks(){
+  const max=Math.max(0,...PACKS.map(p=>p.was?Math.round((1-p.price/p.was)*100):0));
+  document.getElementById("promoTeaser").textContent=max?`Kits con hasta ${max}% menos`:"Kits para tu servicio";
+  CATS[4].d=max?`HASTA ${max}% MENOS`:"KITS";
+  document.getElementById("packGrid").innerHTML=PACKS.filter(p=>!p.hidden).map(p=>`<article class="pack reveal${p.hot?" hot":""}"><p class="eyebrow" style="${p.hot?"color:#fff":""}">${p.hot?"Para todo el equipo":(p.was?"Ahorra "+soles(p.was-p.price):"Promo")}</p><h3>${esc(p.name)}</h3><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${p.tiers&&p.tiers.length?`<div class="qty-tiers">${p.tiers.map(([a,b])=>`<span>${esc(a)}</span><span>${esc(b)}</span>`).join("")}</div>`:""}<div class="row"><span class="price">${soles(p.price)}${p.was?`<span class="was">${soles(p.was)}</span>`:""}</span><button class="add" data-pack="${p.id}">Agregar al Bucky</button></div></article>`).join("");
+}
+renderPacks();
 
 /* ===== Comunidad ===== */
 const wallP=[{type:"polo",color:"rojo",design:"logo"},{type:"taza",color:"blanco",design:"onda"},{type:"polo",color:"azul",design:"onda"},{type:"gorra",color:"negro",design:"logo"}];
-document.getElementById("wall").innerHTML=wallP.map((p,i)=>`<div class="shot">${svg(p,"b")}<span>${["Foto de cliente 1","Foto de cliente 2","Foto de cliente 3","Foto de cliente 4"][i]}</span></div>`).join("");
+let WALL=[];
+function renderWall(){
+  const el=document.getElementById("wall");
+  el.innerHTML=WALL.length?WALL.map(w=>`<div class="shot" style="border-style:solid"><img src="${esc(w.foto)}" alt="${esc(w.texto||"Cliente de EM.E")}" loading="lazy">${w.texto?`<span>${esc(w.texto)}</span>`:""}</div>`).join("")
+    :wallP.map((p,i)=>`<div class="shot">${svg(p,"b")}<span>Foto de cliente ${i+1}</span></div>`).join("");
+}
+renderWall();
 
 /* ===== Cuenta regresiva ===== */
 function tick(){let t=Math.max(0,DROP_END-new Date());const d=Math.floor(t/864e5);t-=d*864e5;const h=Math.floor(t/36e5);t-=h*36e5;const m=Math.floor(t/6e4);const s=Math.floor((t-m*6e4)/1e3);[["d",d],["h",h],["m",m],["s",s]].forEach(([k,v])=>document.getElementById("cd-"+k).textContent=String(v).padStart(2,"0"));document.querySelectorAll(".cd-inline").forEach(el=>el.textContent=`${d} d ${String(h).padStart(2,"0")} h ${String(m).padStart(2,"0")} min`);}
@@ -760,7 +810,11 @@ function addLine(item,fromEl){
 }
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");
-  if(a){const p=byId(a.dataset.add);addLine({key:p.id+(p.size?"-M":""),name:p.name,variant:[COLORS[p.color].name,p.size?"Talla M":""].filter(Boolean).join(" · "),price:p.price,thumb:{type:p.type,color:p.color,design:p.design}},a);}
+  if(a&&!a.disabled){const p=byId(a.dataset.add);if(!p)return;
+    const sel=document.getElementById("sz-"+p.id);
+    const size=p.tallas&&p.tallas.length?(sel&&a.closest(".card")?sel.value:(p.tallas.includes("M")?"M":p.tallas[0])):"";
+    const cname=p.color&&COLORS[p.color]&&!p.foto?COLORS[p.color].name:"";
+    addLine({key:p.id+"-"+size,name:p.name,variant:[cname,size?"Talla "+size:""].filter(Boolean).join(" · ")||"Único",price:p.price,thumb:p.foto?{foto:p.foto}:{type:p.type,color:p.color,design:p.design}},a);}
   const k=e.target.closest("[data-pack]");
   if(k){const p=PACKS.find(x=>x.id===k.dataset.pack);addLine({key:p.id,name:p.name,variant:p.items.join(" + "),price:p.price,thumb:p.thumb},k);}
 });
@@ -782,13 +836,13 @@ function closeDrawer(){drawer.classList.remove("open");scrim.classList.remove("o
 document.getElementById("cartBtn").onclick=()=>openDrawer("cart");
 document.getElementById("dClose").onclick=closeDrawer;scrim.onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
-function totals(district){const sub=cart.reduce((s,l)=>s+l.price*l.qty,0);const prov=district==="provincia";const ship=sub===0?0:(prov?15:(sub>=FREE_FROM?0:SHIP_LIMA));return{sub,ship,total:sub+ship};}
+function totals(district){const sub=cart.reduce((s,l)=>s+l.price*l.qty,0);const prov=district==="provincia";const ship=sub===0?0:(prov?SHIP_PROV:(sub>=FREE_FROM?0:SHIP_LIMA));return{sub,ship,total:sub+ship};}
 function renderDrawer(){
   const body=document.getElementById("dBody"),foot=document.getElementById("dFoot"),title=document.getElementById("dTitle");
   if(stepView==="cart"){
     title.textContent="Tu Bucky";
     if(!cart.length){body.innerHTML=`<div class="empty"><b>Bucky vacío</b>Sin imagen no hay estudio. Agrega algo de la tienda.</div>`;foot.innerHTML=`<button class="btn btn-ink" id="goShop">Ir a la tienda</button>`;document.getElementById("goShop").onclick=()=>{closeDrawer();go("tienda");};return;}
-    body.innerHTML=cart.map((l,i)=>`<div class="line"><div class="thumb">${svg(l.thumb,"b")}</div><div><b>${esc(l.name)}</b><small>${esc(l.variant)}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span class="mono">${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div><b class="mono">${soles(l.price*l.qty)}</b></div>`).join("");
+    body.innerHTML=cart.map((l,i)=>`<div class="line"><div class="thumb">${thumbHTML(l.thumb)}</div><div><b>${esc(l.name)}</b><small>${esc(l.variant)}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span class="mono">${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div><b class="mono">${soles(l.price*l.qty)}</b></div>`).join("");
     const t=totals();const falta=FREE_FROM-t.sub;
     foot.innerHTML=`${falta>0?`<p class="ship-hint">Te faltan ${soles(falta)} para envío gratis en Lima</p>`:`<p class="ship-hint">Tienes envío gratis en Lima</p>`}<div class="sum"><span>Subtotal</span><span>${soles(t.sub)}</span></div><button class="btn btn-red" id="toCheckout">Continuar con el pedido</button>`;
     document.getElementById("toCheckout").onclick=()=>{stepView="form";renderDrawer();};
@@ -861,7 +915,60 @@ function route(){
 function go(h){if(location.hash==="#"+h)route();else location.hash=h;}
 addEventListener("hashchange",route);
 setFilter("todo");
+renderFeatured();
+renderRail();
 route();
+
+/* ===== Datos desde Google Sheets ===== */
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f="";}else if(c==="\n"){row.push(f);rows.push(row);row=[];f="";}else if(c!=="\r")f+=c;}
+  if(f||row.length){row.push(f);rows.push(row);}
+  const key=h=>h.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"_");
+  const hd=(rows.shift()||[]).map(key);
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(hd.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+async function sheet(name){
+  const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`);
+  if(!r.ok)throw new Error(name);return parseCSV(await r.text());
+}
+function driveId(u){const m=String(u).match(/\/d\/([\w-]{20,})/)||String(u).match(/[?&]id=([\w-]{20,})/);return m?m[1]:"";}
+function photo(u){if(!u)return "";const id=driveId(u);return id?`https://drive.google.com/thumbnail?id=${id}&sz=w1000`:u;}
+function altPhoto(u){const id=driveId(u);return id?`https://lh3.googleusercontent.com/d/${id}=w1000`:"";}
+const yes=v=>!/^(no|n|0|false|falso)$/i.test(String(v).trim());
+const num=(v,d)=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)?d:n;};
+const CATMAP={polo:"polo",polos:"polo",taza:"taza",tazas:"taza",gorra:"gorra",gorras:"gorra",lanyard:"lanyard",lanyards:"lanyard"};
+const COLMAP=k=>({blanco:"blanco",negro:"negro",rojo:"rojo",azul:"azul",verde:"verde"}[String(k).toLowerCase().split(" ")[0]]||"");
+const DESMAP=k=>{k=String(k).toLowerCase();return k.includes("torax")||k.includes("tórax")?"torax":k.includes("onda")?"onda":k.includes("marcador")?"marcador":k.includes("arbol")||k.includes("árbol")?"arbol":"logo";};
+async function loadSheet(){
+  if(!SHEET_ID)return;
+  const [pr,pk,aj,mu]=await Promise.allSettled([sheet("Productos"),sheet("Promo"),sheet("Ajustes"),sheet("Muro")]);
+  if(aj.status==="fulfilled"){const A=Object.fromEntries(aj.value.map(r=>[r.clave,r.valor]));
+    if(A.whatsapp)WHATSAPP=A.whatsapp.replace(/\D/g,"");if(A.yape)YAPE_NUM=A.yape;
+    SHIP_LIMA=num(A.envio_lima,SHIP_LIMA);SHIP_PROV=num(A.envio_provincia,SHIP_PROV);FREE_FROM=num(A.envio_gratis_desde,FREE_FROM);NAME_FEE=num(A.recargo_nombre,NAME_FEE);
+    if(A.producto_estrella)STAR_ID=A.producto_estrella;if(A.drop_producto)DROP_ID=A.drop_producto;
+    if(A.drop_fin){const d=new Date(A.drop_fin.replace(" ","T")+":00-05:00");if(!isNaN(d))DROP_END=d;}
+    DROP_TOTAL=num(A.drop_total,DROP_TOTAL);DROP_LEFT=num(A.drop_quedan,DROP_LEFT);
+    if(A.drop_titulo)document.getElementById("dropTitle").textContent=A.drop_titulo;
+    if(A.drop_descripcion)document.getElementById("dropDesc").textContent=A.drop_descripcion;
+    document.getElementById("waFloat").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola EM.E, tengo una consulta sobre sus productos.")}`;}
+  if(pr.status==="fulfilled"&&pr.value.length){
+    PRODUCTS=pr.value.filter(r=>r.id&&r.nombre).sort((a,b)=>num(a.orden,999)-num(b.orden,999)).map(r=>{const type=CATMAP[String(r.categoria).toLowerCase()]||"polo";return{
+      id:r.id,type,cat:type+"s",name:r.nombre,price:num(r.precio,0),meta:r.descripcion,foto:photo(r.foto),badge:r.etiqueta,
+      color:COLMAP(r.color)||"blanco",design:DESMAP(r.diseno),tallas:r.tallas?r.tallas.split(/[,;\s]+/).filter(Boolean):[],
+      stock:r.stock===""||r.stock==null?null:num(r.stock,null),hidden:!yes(r.visible)};});
+    updatePVPrices();}
+  if(pk.status==="fulfilled"&&pk.value.length){
+    PACKS=pk.value.filter(r=>r.id&&r.nombre).map(r=>({id:r.id,name:r.nombre,items:String(r.incluye).split(";").map(x=>x.trim()).filter(Boolean),price:num(r.precio,0),was:num(r.precio_antes,0),hot:/^(si|sí|x|1)$/i.test(r.destacado),hidden:!yes(r.visible),
+      tiers:r.escalas?r.escalas.split(";").map(x=>x.split(":").map(y=>y.trim())).filter(x=>x.length===2):[],thumb:r.foto?{foto:photo(r.foto)}:{type:"polo",color:"negro",design:"torax"}}));}
+  if(mu.status==="fulfilled")WALL=mu.value.filter(r=>r.foto).map(r=>({foto:photo(r.foto),texto:r.texto}));
+  renderPacks();renderRail();renderWall();renderFeatured();setFilter(filter);tick();updatePreview();
+  const h=location.hash.slice(1);if(h)observe(document.querySelectorAll(`[data-page="${h}"] .reveal`));
+}
+function updatePVPrices(){["polo","taza","gorra","lanyard"].forEach(t=>{const f=PRODUCTS.find(p=>p.type===t&&!p.hidden);if(f)BASE[t]=f.price;});renderCustom();}
+loadSheet().catch(()=>{});
 updateCount();document.getElementById("cartBtn").classList.remove("bump");
 </script>
 
